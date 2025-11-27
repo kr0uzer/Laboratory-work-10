@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project_name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        .student-info {
+            font-style: italic;
+            color: #2E8B57;
+        }
+        .nav-links {
+            margin: 20px 0;
+        }
+        .nav-links a {
+            display: inline-block;
+            margin-right: 20px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav-links a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ project_name }}</h1>
+    
+    <div class="student-info">
+        <p>Студент: {{ student_name }}</p>
+        <p>Група: {{ student_group }}</p>
+    </div>
+
+    <div class="nav-links">
+        <a href="{% url 'tables' %}">Переглянути всі таблиці</a>
+        <a href="/admin/">Адміністративна панель</a>
+    </div>
+
+    <p>Лабораторна робота зі створення Django-застосунку для управління автосервісом Ford.</p>
+</body>
+</html>

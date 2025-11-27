@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:15
+    container_name: postgres_ford
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: forduser
+      POSTGRES_PASSWORD: fordpass
+      POSTGRES_DB: ford_workshop
+    ports:
+      - "5436:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db-init:/docker-entrypoint-initdb.d
+    networks:
+      - fordnet
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forduser -d ford_workshop"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:7
+    container_name: pgadmin_ford
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8080:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - fordnet
+    depends_on:
+      - db
+
+  web:
+    build: .
+    container_name: django_ford
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - fordnet
+    environment:
+      - DEBUG=1
+
+volumes:
+  pgdata:
+  pgadmin_data:
+
+networks:
+  fordnet:
